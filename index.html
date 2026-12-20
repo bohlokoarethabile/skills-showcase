@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bohlokoa | Theme Switcher</title>
+  <style>
+    :root {
+      --primary-color: #34d399;
+      --primary-dark: #10b981;
+      --primary-glow: rgba(52, 211, 153, 0.6);
+    }
+
+    /* ===== PAGE BACKGROUND ===== */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 40px 20px;
+      transition: background 0.5s ease;
+    }
+
+    /* ===== THEME SWITCHER ===== */
+    .theme-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 15px;
+      border-radius: 15px;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 0 30px var(--primary-glow);
+      backdrop-filter: blur(10px);
+    }
+
+    .theme-switcher h3 {
+      margin: 0 0 10px 0;
+      color: #fff;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    .theme-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-btn {
+      padding: 8px 12px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .theme-btn.active {
+      border-color: #fff;
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .theme-emerald {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #0f2027;
+    }
+
+    .theme-ocean {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff;
+    }
+
+    .theme-purple {
+      background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+      color: #fff;
+    }
+
+    .theme-sunset {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #fff;
+    }
+
+    .theme-rose {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: #fff;
+    }
+
+    .theme-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f2027;
+    }
+
+    .theme-cyan {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      color: #fff;
+    }
+
+    .theme-red {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #fff;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #fff;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin: 0 0 10px 0;
+      font-weight: 700;
+      text-shadow: 0 0 20px var(--primary-glow);
+      transition: text-shadow 0.5s ease;
+    }
+
+    .header p {
+      font-size: 1.1em;
+      margin: 0;
+      color: #94a3b8;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      position: relative;
+      width: 600px;
+      height: 600px;
+    }
+
+    /* ===== CENTER PROFILE ===== */
+    .center-shape {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border: 4px solid var(--primary-color);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      box-shadow: 0 0 30px var(--primary-glow), inset 0 0 20px var(--primary-glow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+      transition: all 0.5s ease;
+    }
+
+    .center-shape:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 0 50px var(--primary-glow), inset 0 0 30px var(--primary-glow);
+    }
+
+    .center-icon {
+      font-size: 3em;
+      margin-bottom: 5px;
+    }
+
+    .center-text {
+      color: var(--primary-color);
+      font-size: 0.85em;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: color 0.5s ease;
+    }
+
+    /* ===== OUTER GLOWING CIRCLES ===== */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid var(--primary-color);
+      opacity: 0.3;
+      box-shadow: 0 0 40px var(--primary-glow);
+      transition: all 0.5s ease;
+    }
+
+    .large-circle {
+      width: 520px;
+      height: 520px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .small-circle {
+      width: 380px;
+      height: 380px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ===== ITEMS AROUND THE CIRCLE ===== */
+    .items {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      animation: rotateItems 30s linear infinite;
+    }
+
+    /* Pause rotation on hover */
+    .container:hover .items {
+      animation-play-state: paused;
+    }
+
+    @keyframes rotateItems {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== EACH SKILL ITEM ===== */
+    .item {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 0 25px var(--primary-glow);
+      animation: counterRotate 30s linear infinite;
+      transition: all 0.5s ease;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    }
+
+    /* Counter-rotate to keep skills upright */
+    @keyframes counterRotate {
+      to {
+        transform: rotate(-360deg);
+      }
+    }
+
+    /* Hover effect on individual items */
+    .item:hover {
+      transform: scale(1.3) rotate(calc(-360deg * var(--progress, 0)));
+      box-shadow: 0 0 40px var(--primary-glow), 0 0 60px var(--primary-glow);
+      z-index: 10;
+      border-width: 4px;
+      border-color: var(--primary-dark);
+    }
+
+    /* ===== PLACE EACH ITEM AROUND THE CIRCLE ===== */
+    .item:nth-child(1) {
+      top: 0%;
+      left: 50%;
+    }
+
+    .item:nth-child(2) {
+      top: 14%;
+      left: 82%;
+    }
+
+    .item:nth-child(3) {
+      top: 50%;
+      left: 100%;
+    }
+
+    .item:nth-child(4) {
+      top: 82%;
+      left: 82%;
+    }
+
+    .item:nth-child(5) {
+      top: 100%;
+      left: 50%;
+    }
+
+    .item:nth-child(6) {
+      top: 82%;
+      left: 18%;
+    }
+
+    .item:nth-child(7) {
+      top: 50%;
+      left: 0%;
+    }
+
+    .item:nth-child(8) {
+      top: 14%;
+      left: 18%;
+    }
+
+    /* Adjust transform origin for proper positioning */
+    .item:nth-child(1) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: 0;
+    }
+
+    .item:nth-child(2) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: -55px;
+    }
+
+    .item:nth-child(3) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: -55px;
+    }
+
+    .item:nth-child(4) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: -55px;
+    }
+
+    .item:nth-child(5) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: -110px;
+    }
+
+    .item:nth-child(6) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: -55px;
+    }
+
+    .item:nth-child(7) {
+      transform-origin: center center;
+      margin-left: 0;
+      margin-top: -55px;
+    }
+
+    .item:nth-child(8) {
+      transform-origin: center center;
+      margin-left: -55px;
+      margin-top: -55px;
+    }
+
+    /* ===== SKILL CARD CONTENT ===== */
+    .skill-card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .skill-icon {
+      font-size: 2.5em;
+      margin-bottom: 5px;
+      filter: drop-shadow(0 0 10px var(--primary-glow));
+      transition: filter 0.5s ease;
+    }
+
+    .skill-name {
+      font-size: 0.75em;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .skill-level {
+      font-size: 0.65em;
+      color: var(--primary-color);
+      font-weight: 500;
+      transition: color 0.5s ease;
+    }
+
+    /* ===== ENHANCED GLOW ON HOVER ===== */
+    .container:hover .circle {
+      box-shadow: 0 0 60px var(--primary-glow);
+    }
+
+    /* ===== SKILL DETAILS MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      border: 3px solid var(--primary-color);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 0 50px var(--primary-glow);
+      animation: slideUp 0.3s ease;
+      position: relative;
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2em;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: var(--primary-color);
+      transform: rotate(90deg);
+    }
+
+    .modal-icon {
+      font-size: 4em;
+      text-align: center;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px var(--primary-glow));
+      transition: filter 0.5s ease;
+    }
+
+    .modal-title {
+      font-size: 2em;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .modal-level {
+      font-size: 1.1em;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+      transition: color 0.5s ease;
+    }
+
+    .modal-description {
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+      border-radius: 10px;
+      transition: width 1s ease, background 0.5s ease;
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .tag {
+      background: var(--primary-color);
+      background-opacity: 0.2;
+      color: var(--primary-color);
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 0.85em;
+      border: 1px solid var(--primary-color);
+      opacity: 0.6;
+      transition: all 0.5s ease;
+    }
+
+    /* ===== FOOTER INFO ===== */
+    .footer-info {
+      margin-top: 40px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .container {
+        width: 400px;
+        height: 400px;
+      }
+
+      .large-circle {
+        width: 350px;
+        height: 350px;
+      }
+
+      .small-circle {
+        width: 250px;
+        height: 250px;
+      }
+
+      .item {
+        width: 80px;
+        height: 80px;
+      }
+
+      .center-shape {
+        width: 100px;
+        height: 100px;
+      }
+
+      .header h1 {
+        font-size: 2em;
+      }
+
+      .theme-switcher {
+        top: 10px;
+        right: 10px;
+        padding: 10px;
+      }
+
+      .theme-buttons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .theme-btn {
+        padding: 6px 8px;
+        font-size: 0.75em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <h3>🎨 Choose Theme</h3>
+    <div class="theme-buttons">
+      <button class="theme-btn theme-emerald active" onclick="changeTheme('emerald', this)">
+        🌿 Emerald
+      </button>
+      <button class="theme-btn theme-ocean" onclick="changeTheme('ocean', this)">
+        🌊 Ocean
+      </button>
+      <button class="theme-btn theme-purple" onclick="changeTheme('purple', this)">
+        💜 Purple
+      </button>
+      <button class="theme-btn theme-sunset" onclick="changeTheme('sunset', this)">
+        🌅 Sunset
+      </button>
+      <button class="theme-btn theme-rose" onclick="changeTheme('rose', this)">
+        🌹 Rose
+      </button>
+      <button class="theme-btn theme-gold" onclick="changeTheme('gold', this)">
+        ✨ Gold
+      </button>
+      <button class="theme-btn theme-cyan" onclick="changeTheme('cyan', this)">
+        ⚡ Cyan
+      </button>
+      <button class="theme-btn theme-red" onclick="changeTheme('red', this)">
+        🔥 Red
+      </button>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>My Skills & Expertise</h1>
+    <p>Click any skill to change the colour and hover to pause.</p>
+  </div>
+
+  <div class="container">
+    <div class="center-shape">
+      <div class="center-icon">👨‍💻</div>
+      <div class="center-text">Bohlokoa M</div>
+    </div>
+    <div class="circle large-circle"></div>
+    <div class="circle small-circle"></div>
+    <div class="items">
+      <div class="item" onclick="showSkill(0)">
+        <div class="skill-card">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React</div>
+          <div class="skill-level">Expert</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(1)">
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">UI/UX</div>
+          <div class="skill-level">Advanced</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(2)">
+        <div class="skill-card">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-name">Python</div>
+          <div class="skill-level">Expert</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(3)">
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">Data Analysis</div>
+          <div class="skill-level">Advanced</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(4)">
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">SQL</div>
+          <div class="skill-level">Expert</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(5)">
+        <div class="skill-card">
+          <div class="skill-icon">☁️</div>
+          <div class="skill-name">Cloud (AWS)</div>
+          <div class="skill-level">Intermediate</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(6)">
+        <div class="skill-card">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">AI/ML</div>
+          <div class="skill-level">Advanced</div>
+        </div>
+      </div>
+      <div class="item" onclick="showSkill(7)">
+        <div class="skill-card">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-name">DevOps</div>
+          <div class="skill-level">Intermediate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-info">
+    created by <strong>Bohlokoa M</strong> | &copy; 2025
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="skillModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <div class="modal-icon" id="modalIcon"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-level" id="modalLevel"></div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="modalProgress"></div>
+      </div>
+      <div class="modal-description" id="modalDescription"></div>
+      <div class="tags" id="modalTags"></div>
+    </div>
+  </div>
+
+  <script>
+    // Color themes
+    const themes = {
+      emerald: {
+        primary: '#34d399',
+        dark: '#10b981',
+        glow: 'rgba(52, 211, 153, 0.6)'
+      },
+      ocean: {
+        primary: '#3b82f6',
+        dark: '#2563eb',
+        glow: 'rgba(59, 130, 246, 0.6)'
+      },
+      purple: {
+        primary: '#a855f7',
+        dark: '#9333ea',
+        glow: 'rgba(168, 85, 247, 0.6)'
+      },
+      sunset: {
+        primary: '#f97316',
+        dark: '#ea580c',
+        glow: 'rgba(249, 115, 22, 0.6)'
+      },
+      rose: {
+        primary: '#ec4899',
+        dark: '#db2777',
+        glow: 'rgba(236, 72, 153, 0.6)'
+      },
+      gold: {
+        primary: '#fbbf24',
+        dark: '#f59e0b',
+        glow: 'rgba(251, 191, 36, 0.6)'
+      },
+      cyan: {
+        primary: '#06b6d4',
+        dark: '#0891b2',
+        glow: 'rgba(6, 182, 212, 0.6)'
+      },
+      red: {
+        primary: '#ef4444',
+        dark: '#dc2626',
+        glow: 'rgba(239, 68, 68, 0.6)'
+      }
+    };
+
+    // Change theme function
+    function changeTheme(themeName, button) {
+      const theme = themes[themeName];
+      const root = document.documentElement;
+
+      root.style.setProperty('--primary-color', theme.primary);
+      root.style.setProperty('--primary-dark', theme.dark);
+      root.style.setProperty('--primary-glow', theme.glow);
+
+      // Update active button
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      button.classList.add('active');
+    }
+
+    // Skills data - CUSTOMIZE THIS!
+    const skills = [
+      {
+        icon: '⚛️',
+        name: 'React',
+        level: 'Expert',
+        progress: 95,
+        description: 'Building modern, responsive web applications with React. Experienced in hooks, context API, Redux, and Next.js for production-ready applications.',
+        tags: ['Hooks', 'Redux', 'Next.js', 'TypeScript']
+      },
+      {
+        icon: '🎨',
+        name: 'UI/UX Design',
+        level: 'Advanced',
+        progress: 85,
+        description: 'Creating intuitive and beautiful user interfaces. Proficient in Figma, Adobe XD, and implementing responsive designs with modern CSS frameworks.',
+        tags: ['Figma', 'Responsive Design', 'Tailwind CSS', 'Design Systems']
+      },
+      {
+        icon: '🐍',
+        name: 'Python',
+        level: 'Expert',
+        progress: 90,
+        description: 'Full-stack Python development for web applications, data processing, and automation. Experienced with Django, Flask, FastAPI, and scientific computing.',
+        tags: ['Django', 'Flask', 'Pandas', 'NumPy']
+      },
+      {
+        icon: '📊',
+        name: 'Data Analysis',
+        level: 'Advanced',
+        progress: 80,
+        description: 'Extracting insights from complex datasets using statistical methods and visualization tools. Skilled in creating dashboards and reports.',
+        tags: ['Pandas', 'Matplotlib', 'Power BI', 'Excel']
+      },
+      {
+        icon: '🗄️',
+        name: 'SQL & Databases',
+        level: 'Expert',
+        progress: 90,
+        description: 'Database design, optimization, and complex query writing. Experience with PostgreSQL, MySQL, MongoDB, and database performance tuning.',
+        tags: ['PostgreSQL', 'MySQL', 'MongoDB', 'Query Optimization']
+      },
+      {
+        icon: '☁️',
+        name: 'Cloud Computing',
+        level: 'Intermediate',
+        progress: 70,
+        description: 'Deploying and managing applications on cloud platforms. Working knowledge of AWS services including EC2, S3, Lambda, and CloudFormation.',
+        tags: ['AWS', 'EC2', 'S3', 'Docker']
+      },
+      {
+        icon: '🤖',
+        name: 'AI & Machine Learning',
+        level: 'Advanced',
+        progress: 82,
+        description: 'Developing machine learning models for prediction and classification tasks. Experienced with scikit-learn, TensorFlow, and natural language processing.',
+        tags: ['TensorFlow', 'scikit-learn', 'NLP', 'Deep Learning']
+      },
+      {
+        icon: '🔧',
+        name: 'DevOps',
+        level: 'Intermediate',
+        progress: 75,
+        description: 'Automating deployment pipelines and managing infrastructure as code. Familiar with CI/CD, Docker, Kubernetes, and monitoring tools.',
+        tags: ['CI/CD', 'Docker', 'Git', 'Linux']
+      }
+    ];
+
+    function showSkill(index) {
+      const skill = skills[index];
+      const modal = document.getElementById('skillModal');
+
+      document.getElementById('modalIcon').textContent = skill.icon;
+      document.getElementById('modalTitle').textContent = skill.name;
+      document.getElementById('modalLevel').textContent = skill.level;
+      document.getElementById('modalDescription').textContent = skill.description;
+      document.getElementById('modalProgress').style.width = '0%';
+
+      // Add tags
+      const tagsContainer = document.getElementById('modalTags');
+      tagsContainer.innerHTML = '';
+      skill.tags.forEach(tag => {
+        const tagElement = document.createElement('span');
+        tagElement.className = 'tag';
+        tagElement.textContent = tag;
+        tagsContainer.appendChild(tagElement);
+      });
+
+      modal.classList.add('active');
+
+      // Animate progress bar
+      setTimeout(() => {
+        document.getElementById('modalProgress').style.width = skill.progress + '%';
+      }, 100);
+    }
+
+    function closeModal(event) {
+      if (!event || event.target.id === 'skillModal' || event.target.className === 'close-btn') {
+        document.getElementById('skillModal').classList.remove('active');
+      }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+
+</html>
