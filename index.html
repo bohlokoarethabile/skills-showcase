@@ -657,7 +657,6 @@
   <div class="modal" id="skillModal" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
       <span class="close-btn" onclick="closeModal()">&times;</span>
-      <div class="modal-icon" id="modalIcon"></div>
       <div class="modal-title" id="modalTitle"></div>
       <div class="modal-level" id="modalLevel"></div>
       <div class="progress-bar">
@@ -714,78 +713,81 @@
     };
 
     // Change theme function
-    function changeTheme(themeName, button) {
+    function changeTheme(themeName) {
       const theme = themes[themeName];
+      if (!theme) return;
       const root = document.documentElement;
 
       root.style.setProperty('--primary-color', theme.primary);
       root.style.setProperty('--primary-dark', theme.dark);
       root.style.setProperty('--primary-glow', theme.glow);
-
-      // Update active button
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-      button.classList.add('active');
     }
 
-    // Skills data - CUSTOMIZE THIS!
     const skills = [
       {
-        name: 'React',
-        level: 'Expert',
-        progress: 95,
-        description: 'Building modern, responsive web applications with React. Experienced in hooks, context API, Redux, and Next.js for production-ready applications.',
-        tags: ['Hooks', 'Redux', 'Next.js', 'TypeScript']
-      },
-      {
-        name: 'UI/UX Design',
+        name: 'HTML',
         level: 'Advanced',
-        progress: 85,
-        description: 'Creating intuitive and beautiful user interfaces. Proficient in Figma, Adobe XD, and implementing responsive designs with modern CSS frameworks.',
-        tags: ['Figma', 'Responsive Design', 'Tailwind CSS', 'Design Systems']
+        progress: 80,
+        theme: 'sunset',
+        description: 'Building semantic, accessible web pages and forms. Used in my portfolio, contact form, and project pages.',
+        tags: ['Semantic HTML', 'Forms', 'Accessibility', 'Portfolio', 'page structure']
+      },
+
+      {
+        name: 'CSS',
+        level: 'Intermediate',
+        progress: 75,
+        theme: 'ocean',
+        description: 'Styling web pages with responsive layouts, animations, and transitions. Used in my portfolio and project pages.',
+        tags: ['Responsive Design', 'Flexbox', 'Grid', 'Animations', 'Transitions']
       },
       {
         name: 'Python',
-        level: 'Expert',
-        progress: 90,
-        description: 'Full-stack Python development for web applications, data processing, and automation. Experienced with Django, Flask, FastAPI, and scientific computing.',
-        tags: ['Django', 'Flask', 'Pandas', 'NumPy']
-      },
-      {
-        name: 'Data Analysis',
-        level: 'Advanced',
-        progress: 80,
-        description: 'Extracting insights from complex datasets using statistical methods and visualization tools. Skilled in creating dashboards and reports.',
-        tags: ['Pandas', 'Matplotlib', 'Power BI', 'Excel']
-      },
-      {
-        name: 'SQL & Databases',
-        level: 'Expert',
-        progress: 90,
-        description: 'Database design, optimization, and complex query writing. Experience with PostgreSQL, MySQL, MongoDB, and database performance tuning.',
-        tags: ['PostgreSQL', 'MySQL', 'MongoDB', 'Query Optimization']
-      },
-      {
-        name: 'Cloud Computing',
         level: 'Intermediate',
-        progress: 70,
-        description: 'Deploying and managing applications on cloud platforms. Working knowledge of AWS services including EC2, S3, Lambda, and CloudFormation.',
-        tags: ['AWS', 'EC2', 'S3', 'Docker']
+        progress: 65,
+        theme: 'emerald',
+        description: 'Writing scripts and small applications. loops, and data structures.',
+        tags: ['Functions', 'Automation', 'Data Structures', 'Scripting']
       },
       {
-        name: 'AI & Machine Learning',
-        level: 'Advanced',
-        progress: 82,
-        description: 'Developing machine learning models for prediction and classification tasks. Experienced with scikit-learn, TensorFlow, and natural language processing.',
-        tags: ['TensorFlow', 'scikit-learn', 'NLP', 'Deep Learning']
+        name: 'JavaScript',
+        level: 'Intermediate',
+        progress: 60,
+        theme: 'gold',
+        description: 'Adding interactivity to web pages,  modals, and theme switching. Used in my showcase for dynamic content and user interactions.',
+        tags: ['DOM', 'Event Handling', 'Models', 'Interactivity']
       },
       {
-        name: 'DevOps',
+        name: 'Flutter/Dart',
+        level: 'Beginner',
+        progress: 45,
+        theme: 'cyan',
+        description: 'Learning mobile development with Flutter widgets and Dart.',
+        tags: ['Widgets', 'Mobile Apps', 'UI Design', 'Prototyping']
+      },
+      {
+        name: 'Git & GitHub',
         level: 'Intermediate',
         progress: 75,
-        description: 'Automating deployment pipelines and managing infrastructure as code. Familiar with CI/CD, Docker, Kubernetes, and monitoring tools.',
-        tags: ['CI/CD', 'Docker', 'Git', 'Linux']
+        theme: 'red',
+        description: 'Version control, commits, and pull requests. My portfolio and this project are deployed with GitHub Pages.',
+        tags: ['Branches', 'VS Code', 'Repositories', 'Merging']
+      },
+      {
+        name: 'C#',
+        level: 'Beginner',
+        progress: 45,
+        theme: 'rose',
+        description: 'Learning C# fundamentals, console applications, and object-oriented programming basics.',
+        tags: ['Console Apps', 'OOP Basics', 'Variables', 'Game Development', 'Learning']
+      },
+      {
+        name: 'Next.js / TypeScript',
+        level: 'Beginner',
+        progress: 50,
+        theme: 'purple',
+        description: 'Built the Redemption History page in a team voucher PWA, including offline viewing with IndexedDB.',
+        tags: ['Components', 'TypeScript Basics', 'IndexedDB', 'Team Project']
       }
     ];
 
@@ -793,7 +795,7 @@
       const skill = skills[index];
       const modal = document.getElementById('skillModal');
 
-      document.getElementById('modalIcon').textContent = skill.icon;
+      changeTheme(skill.theme);
       document.getElementById('modalTitle').textContent = skill.name;
       document.getElementById('modalLevel').textContent = skill.level;
       document.getElementById('modalDescription').textContent = skill.description;
