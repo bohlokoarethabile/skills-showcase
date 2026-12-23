@@ -165,6 +165,7 @@
       align-items: center;
       z-index: 5;
       transition: all 0.5s ease;
+      cursor: pointer;
     }
 
     .center-shape:hover {
@@ -183,6 +184,13 @@
       font-weight: 600;
       letter-spacing: 1px;
       transition: color 0.5s ease;
+    }
+
+    .center-hint {
+      color: #94a3b8;
+      font-size: 0.65em;
+      margin-top: 4px;
+      letter-spacing: 1px;
     }
 
     /* ===== OUTER GLOWING CIRCLES ===== */
@@ -668,8 +676,9 @@
   </div>
 
   <div class="container">
-    <div class="center-shape">
+    <div class="center-shape" onclick="showAbout()">
       <div class="center-text">Bohlokoa M</div>
+      <div class="center-hint">click me</div>
     </div>
     <div class="circle large-circle"></div>
     <div class="circle small-circle"></div>
@@ -892,6 +901,38 @@
       // Animate progress bar
       setTimeout(() => {
         document.getElementById('modalProgress').style.width = skill.progress + '%';
+      }, 100);
+    }
+    // Fun facts for the "About Me" modal
+    const funFacts = [
+      'I once got so focused finishing my code that I forgot to drink water and take a bathroom break. Lesson learned: water bottle stays next to my laptop now.',
+      'This showcase started as a demo for my solar system calendar. I wanted to see planets orbiting like the real solar system — they looked bad, so my skills got to orbit around me instead.'
+    ];
+
+    function showAbout() {
+      const fact = funFacts[Math.floor(Math.random() * funFacts.length)];
+      const themeNames = Object.keys(themes);
+      const randomTheme = themeNames[Math.floor(Math.random() * themeNames.length)];
+      changeTheme(randomTheme);
+
+      const modal = document.getElementById('skillModal');
+      document.getElementById('modalTitle').textContent = 'Bohlokoa M';
+      document.getElementById('modalLevel').textContent = 'Fun Fact';
+      document.getElementById('modalDescription').textContent = fact;
+      document.getElementById('modalProgress').style.width = '0%';
+
+      const tagsContainer = document.getElementById('modalTags');
+      tagsContainer.innerHTML = '';
+      ['About Me', 'Click Again For Another'].forEach(tag => {
+        const tagElement = document.createElement('span');
+        tagElement.className = 'tag';
+        tagElement.textContent = tag;
+        tagsContainer.appendChild(tagElement);
+      });
+
+      modal.classList.add('active');
+      setTimeout(() => {
+        document.getElementById('modalProgress').style.width = '100%';
       }, 100);
     }
 
